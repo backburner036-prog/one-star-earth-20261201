@@ -19,7 +19,13 @@ MAX_LEN = 159
 
 
 def check_len(text, lo=1, hi=MAX_LEN):
-    """Pastikan panjang teks dalam batas bounty (1-159 karakter)."""
+    """Pastikan teks lolos gate bounty: satu baris, 1-159 karakter.
+
+    Gate bounty mewajibkan entri berupa satu baris teks di bawah
+    160 karakter, jadi newline apa pun harus ditolak di sini
+    sebelum file ditulis — bukan cuma panjangnya yang dicek.
+    """
+    assert "\n" not in text, "teks harus satu baris (ada newline)"
     assert lo <= len(text) <= hi, f"panjang {len(text)} di luar {lo}-{hi}"
     return len(text)
 
